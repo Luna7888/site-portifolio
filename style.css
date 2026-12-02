@@ -377,6 +377,49 @@ header nav {
   height: calc(100% - 6px);
 }
 
+/* Efeito 1: liquid cursor reveal. O mouse "lava" a foto e mostra por baixo a versão terminal
+   (verde, com linhas de monitor), num rastro de bolinhas que parece líquido.
+   Só com mouse; sem JS, no celular e com "menos movimento" fica só a foto normal. */
+.profile-alt {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--bg);
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0, transparent 0);
+  mask-image: radial-gradient(circle at 50% 50%, #000 0, transparent 0);
+}
+
+.profile-alt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(1) contrast(1.5) brightness(0.8) sepia(1) hue-rotate(80deg) saturate(2.6);
+}
+
+.profile-alt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,0.35) 0 1px, transparent 1px 3px);
+}
+
+.ring-hint {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: -1rem;
+  letter-spacing: 0.04em;
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .js .ring-hint { display: block; }
+  .js .profile-ring--big { cursor: crosshair; }
+}
+
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -477,22 +520,13 @@ header nav {
   opacity: 0.6;
 }
 
-/* === O QUE EU FAÇO HOJE: efeito 1, sticky stack (cards que empilham ao rolar) === */
-.stack-cards {
+/* === O QUE EU FAÇO HOJE: lista simples (grade 2x2 no desktop) === */
+.work-grid {
   display: grid;
   gap: 1rem;
 }
 
-.work-card {
-  position: sticky;
-  top: calc(var(--header-h) + 1rem);
-  background: #08130b;
-  box-shadow: 0 -12px 30px rgba(0,0,0,0.55);
-}
-
-.work-card:nth-child(2) { top: calc(var(--header-h) + 4.25rem); }
-.work-card:nth-child(3) { top: calc(var(--header-h) + 7.5rem); }
-.work-card:nth-child(4) { top: calc(var(--header-h) + 10.75rem); }
+.work-card { background: #08130b; }
 
 .work-top {
   display: flex;
@@ -537,18 +571,8 @@ header nav {
   margin: -1.25rem 0 2rem;
 }
 
-.work-cta { display: none; }
-
 @media (min-width: 901px) {
-  .work-layout {
-    display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 3.5rem;
-    align-items: start;
-  }
-  .work-intro { position: sticky; top: calc(var(--header-h) + 2.5rem); }
-  .work-intro .section-head { margin-bottom: 2rem; }
-  .work-cta { display: inline-flex; }
+  .work-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 }
 
 /* === TRAJETÓRIA === */
@@ -892,10 +916,7 @@ footer span { color: var(--green); }
   .hero-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; margin-top: 0.4rem; }
   .hero-visual { display: none; }
 
-  .work-card { min-height: 0; padding: 1.25rem 1.5rem 1.5rem; }
-  .work-card:nth-child(2) { top: calc(var(--header-h) + 5.25rem); }
-  .work-card:nth-child(3) { top: calc(var(--header-h) + 9.5rem); }
-  .work-card:nth-child(4) { top: calc(var(--header-h) + 13.75rem); }
+  .work-card { padding: 1.25rem 1.5rem 1.5rem; }
   .highlights { grid-template-columns: 1fr; }
   .edu-list li { flex-direction: column; gap: 0.15rem; }
   .work-card h3 { font-size: 1.15rem; }
@@ -913,4 +934,5 @@ footer span { color: var(--green); }
   .js .reveal { opacity: 1; transform: none; }
   .js .clip-reveal .about-img { clip-path: none; }
   .js .underline-draw { background-size: 100% 2px; }
+  .ring-hint, .profile-alt { display: none !important; }
 }
