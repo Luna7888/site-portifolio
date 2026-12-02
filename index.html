@@ -7,7 +7,7 @@
   <meta name="description" content="Eduardo Luna, desenvolvedor full stack e estudante de Ciência da Computação na UERJ. Sistemas web em Python/Django usados no dia a dia de um grupo de empresas.">
   <meta property="og:title" content="Eduardo Luna · Desenvolvedor Full Stack">
   <meta property="og:description" content="Sistemas web em Python/Django, robô de vendas com IA no WhatsApp e deploy no Google Cloud.">
-  <meta property="og:image" content="profile_1.jpeg">
+  <meta property="og:image" content="foto-eduardo.webp">
   <meta name="theme-color" content="#050a07">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,13 +20,13 @@
 
 <div class="noise"></div>
 
-<header>
+<header class="site-header">
   <nav class="container">
     <a href="#hero" class="logo">edu.luna</a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#trabalho">trabalho</a></li>
-      <li><a href="#trajetoria">trajetória</a></li>
       <li><a href="#sobre">sobre</a></li>
+      <li><a href="#trabalhos">trabalhos</a></li>
+      <li><a href="#trajetoria">trajetória</a></li>
       <li><a href="#stack">stack</a></li>
       <li><a href="#contato" class="nav-cta">falar comigo</a></li>
     </ul>
@@ -38,93 +38,158 @@
 
 <main>
 
+  <!-- 1. TOPO: nome grande à esquerda e a pessoa em pé à direita, como no modelo -->
   <section id="hero">
-    <div class="container">
-      <div class="hero-inner">
-        <div class="hero-text reveal">
-          <p class="hero-status"><span class="dot"></span>hoje: dev full stack no Grupo MindHub</p>
-          <div class="hero-id">
-            <div class="profile-ring profile-ring--mini" aria-hidden="true">
-              <img src="profile_1.jpeg" alt="" class="profile-img">
-            </div>
-            <h1>Eduardo <span class="name-green">Luna</span></h1>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <div class="hero-id">
+          <div>
+            <p class="hero-hello reveal">// oi! eu sou o</p>
+            <h1 class="reveal">EDUARDO <span class="name-green">LUNA</span></h1>
           </div>
-          <p class="hero-promise">Eu faço os sistemas que um grupo de empresas usa <span class="underline-draw">todo dia</span>.</p>
-          <p class="hero-desc">
-            CRM, robô de vendas com IA no WhatsApp e pagamentos, do código ao deploy no Google Cloud.
-            Estudo Ciência da Computação na <em>UERJ</em>.
-          </p>
-          <div class="hero-btns">
-            <a href="#contato" class="btn primary">
-              <i class="fas fa-terminal" aria-hidden="true"></i> Falar comigo
-            </a>
-          </div>
-          <p class="hero-links">
-            <a href="curriculo.pdf" download><i class="fas fa-download" aria-hidden="true"></i> currículo</a>
-            <a href="https://linkedin.com/in/eduardo-oliveira-silva-luna" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> linkedin</a>
-            <a href="https://github.com/Luna7888" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> github</a>
-            <a href="https://lattes.cnpq.br/0105833108615425" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i> lattes</a>
-          </p>
+          <img src="foto-eduardo.webp" alt="" aria-hidden="true" class="hero-mini">
         </div>
-        <div class="hero-visual reveal">
-          <div class="profile-ring profile-ring--big" id="fotoLiquida">
-            <img src="profile_1.jpeg" alt="Eduardo Luna sorrindo, de óculos e camiseta preta" class="profile-img">
-            <div class="profile-alt" aria-hidden="true"><img src="profile_1.jpeg" alt=""></div>
-          </div>
-          <p class="ring-hint">// passa o mouse na foto</p>
-          <div class="hero-stats">
-            <div class="stat">
-              <span class="stat-num">3+</span>
-              <span class="stat-label">anos de experiência</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">3</span>
-              <span class="stat-label">lugares: MindHub, CNPq e P&amp;G</span>
-            </div>
-          </div>
+        <p class="hero-role reveal">
+          <span class="prompt" aria-hidden="true">&gt;</span>
+          <span class="typed" id="typed" data-frases="dev full stack no Grupo MindHub|sistemas que rodam todo dia|Python · Django · Google Cloud">dev full stack no Grupo MindHub</span><span class="caret" aria-hidden="true"></span>
+        </p>
+        <p class="hero-promise reveal">Eu faço os sistemas que um grupo de empresas usa <span class="underline-draw">todo dia</span>.</p>
+        <p class="hero-desc reveal">CRM, robô de vendas com IA no WhatsApp e pagamentos, do código ao deploy no Google Cloud. Estudo Ciência da Computação na <em>UERJ</em>.</p>
+        <div class="hero-btns reveal">
+          <a href="#contato" class="btn primary"><i class="fas fa-terminal" aria-hidden="true"></i> Falar comigo</a>
+          <a href="curriculo.pdf" class="text-link" download><i class="fas fa-download" aria-hidden="true"></i> baixar currículo</a>
+        </div>
+        <p class="hero-links-mobile">
+          <a href="curriculo.pdf" download><i class="fas fa-download" aria-hidden="true"></i> currículo</a>
+          <a href="https://linkedin.com/in/eduardo-oliveira-silva-luna" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> linkedin</a>
+          <a href="https://github.com/Luna7888" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> github</a>
+          <a href="https://lattes.cnpq.br/0105833108615425" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i> lattes</a>
+        </p>
+        <div class="hero-stats reveal">
+          <div class="stat"><span class="stat-num" data-count="3" data-suffix="+">3+</span><span class="stat-label">anos de experiência</span></div>
+          <div class="stat"><span class="stat-num" data-count="3">3</span><span class="stat-label">lugares: MindHub, CNPq e P&amp;G</span></div>
+        </div>
+      </div>
+
+      <figure class="hero-photo scan-reveal" id="fotoCard">
+        <img src="foto-eduardo.webp" alt="Eduardo Luna, de óculos e camiseta clara, olhando pra câmera" class="hero-img">
+        <span class="scan-line" aria-hidden="true"></span>
+        <span class="glare" aria-hidden="true"></span>
+      </figure>
+
+      <ul class="hero-social" aria-label="Redes">
+        <li><a href="https://linkedin.com/in/eduardo-oliveira-silva-luna" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
+        <li><a href="https://github.com/Luna7888" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+        <li><a href="https://lattes.cnpq.br/0105833108615425" target="_blank" rel="noopener" aria-label="Lattes"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a></li>
+        <li><a href="mailto:eduardolunamail@gmail.com" aria-label="E-mail"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. UM POUCO SOBRE MIM -->
+  <section id="sobre">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <p class="section-title">um pouco sobre mim</p>
+        <h2><span class="underline-draw">Da eletrotécnica pro código</span></h2>
+      </div>
+      <div class="about-grid">
+        <figure class="about-photo clip-reveal">
+          <img src="profile_2.jpeg" alt="Eduardo Luna ao ar livre, de óculos, com céu azul ao fundo" loading="lazy">
+        </figure>
+        <div class="about-text reveal">
+          <p class="dropcap">Tenho 20 anos. Fiz o técnico em Eletrotécnica no IFRJ e hoje estudo Ciência da Computação na UERJ. Por isso fico à vontade dos dois lados: no sistema web e no hardware, com Arduino e eletrônica.</p>
+          <p>Gosto de aprender na prática e de trabalhar em equipe. Sou comunicativo e falo inglês bem.</p>
+          <ul class="areas">
+            <li><span><i class="fas fa-code" aria-hidden="true"></i> Python e Django</span><span class="area-line"></span></li>
+            <li><span><i class="fas fa-cloud" aria-hidden="true"></i> Google Cloud e Linux</span><span class="area-line"></span></li>
+            <li><span><i class="fab fa-whatsapp" aria-hidden="true"></i> APIs, webhooks e WhatsApp</span><span class="area-line"></span></li>
+            <li><span><i class="fas fa-microchip" aria-hidden="true"></i> Eletrotécnica e Arduino</span><span class="area-line"></span></li>
+          </ul>
+          <ul class="edu-list">
+            <li><span class="edu-date">2025 → 2029</span><div><strong>UERJ</strong> · Bacharelado em Ciência da Computação (previsão)</div></li>
+            <li><span class="edu-date">2021 → 2025</span><div><strong>IFRJ Paracambi</strong> · Técnico em Eletrotécnica</div></li>
+          </ul>
+          <a href="curriculo.pdf" class="btn ghost" download><i class="fas fa-download" aria-hidden="true"></i> Baixar currículo</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="trabalho">
+  <!-- 3. TRABALHOS: filtro e grade, como no modelo -->
+  <section id="trabalhos">
     <div class="container">
-      <div class="work-layout">
-      <div class="work-intro">
-      <p class="section-title reveal">o que eu faço hoje</p>
-      <h2 class="section-head reveal">Ferramentas em produção, usadas todo dia no <a href="https://www.instagram.com/grupo.mindhub/" target="_blank" rel="noopener" class="inline-link">Grupo MindHub</a>.</h2>
-      <p class="section-sub reveal">O MindHub é um ecossistema de gestão com várias empresas. Eu desenvolvo e mantenho os sistemas que elas usam, do código ao deploy.</p>
+      <div class="sec-head reveal">
+        <p class="section-title">o que eu já fiz</p>
+        <h2>Ferramentas em produção, usadas <span class="underline-draw">todo dia</span> no Grupo MindHub</h2>
+        <p class="sec-sub">O MindHub é um ecossistema de gestão com várias empresas. Eu desenvolvo e mantenho os sistemas que elas usam, do código ao deploy.</p>
       </div>
-      <div class="work-grid">
-        <article class="card work-card">
-          <p class="work-top"><span class="work-num">01</span><span class="work-stack">Python · Django · WhatsApp Cloud API · Evolution API</span></p>
-          <h3>Lead atendido e reunião marcada, sem ninguém parar pra isso</h3>
-          <p>Robô de vendas com IA no WhatsApp que qualifica o lead e agenda a reunião.</p>
-        </article>
-        <article class="card work-card">
-          <p class="work-top"><span class="work-num">02</span><span class="work-stack">Python · Django · PostgreSQL</span></p>
-          <h3>Vendas e atendimento num lugar só</h3>
-          <p>CRM próprio com funil de vendas, atendimento no WhatsApp e formulários.</p>
-        </article>
-        <article class="card work-card">
-          <p class="work-top"><span class="work-num">03</span><span class="work-stack">APIs REST · webhooks · Asaas</span></p>
-          <h3>Sistemas que conversam entre si</h3>
-          <p>Integrações de mensagem e de pagamento (Asaas), além de portais e financeiro.</p>
-        </article>
-        <article class="card work-card">
-          <p class="work-top"><span class="work-num">04</span><span class="work-stack">Cloud Build · Cloud Run · PostgreSQL · Linux</span></p>
-          <h3>Código que vai pro ar sozinho</h3>
-          <p>Deploy automático no Google Cloud, com banco PostgreSQL e servidores Linux.</p>
-        </article>
+      <div class="filters" id="filters" role="group" aria-label="Filtrar trabalhos" hidden>
+        <button type="button" class="filter is-on" data-filtro="tudo" aria-pressed="true">tudo</button>
+        <button type="button" class="filter" data-filtro="mindhub" aria-pressed="false">MindHub</button>
+        <button type="button" class="filter" data-filtro="cnpq" aria-pressed="false">CNPq</button>
       </div>
+      <div class="work-grid" id="workGrid">
+        <article class="work-tile" data-cat="mindhub">
+          <div class="tile-art"><i class="fas fa-robot" aria-hidden="true"></i></div>
+          <div class="tile-info">
+            <p class="tile-tag"><span class="tile-num">01</span> MindHub · Python · Django · WhatsApp Cloud API · Evolution API</p>
+            <h3>Lead atendido e reunião marcada, sem ninguém parar pra isso</h3>
+            <p>Robô de vendas com IA no WhatsApp que qualifica o lead e agenda a reunião.</p>
+          </div>
+        </article>
+        <article class="work-tile" data-cat="mindhub">
+          <div class="tile-art"><i class="fas fa-filter" aria-hidden="true"></i></div>
+          <div class="tile-info">
+            <p class="tile-tag"><span class="tile-num">02</span> MindHub · Python · Django · PostgreSQL</p>
+            <h3>Vendas e atendimento num lugar só</h3>
+            <p>CRM próprio com funil de vendas, atendimento no WhatsApp e formulários.</p>
+          </div>
+        </article>
+        <article class="work-tile" data-cat="mindhub">
+          <div class="tile-art"><i class="fas fa-plug" aria-hidden="true"></i></div>
+          <div class="tile-info">
+            <p class="tile-tag"><span class="tile-num">03</span> MindHub · APIs REST · webhooks · Asaas</p>
+            <h3>Sistemas que conversam entre si</h3>
+            <p>Integrações de mensagem e de pagamento (Asaas), além de portais e financeiro.</p>
+          </div>
+        </article>
+        <article class="work-tile" data-cat="mindhub">
+          <div class="tile-art"><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i></div>
+          <div class="tile-info">
+            <p class="tile-tag"><span class="tile-num">04</span> MindHub · Cloud Build · Cloud Run · PostgreSQL · Linux</p>
+            <h3>Código que vai pro ar sozinho</h3>
+            <p>Deploy automático no Google Cloud, com banco PostgreSQL e servidores Linux.</p>
+          </div>
+        </article>
+        <article class="work-tile" data-cat="cnpq">
+          <div class="tile-art"><i class="fas fa-temperature-half" aria-hidden="true"></i></div>
+          <div class="tile-info">
+            <p class="tile-tag"><span class="tile-num">05</span> CNPq · Laboratório Móvel · reconhecimento</p>
+            <h3>Medidor de temperatura pra ensaios CPT</h3>
+            <p>Dispositivo que me rendeu um reconhecimento no Laboratório Móvel.</p>
+          </div>
+        </article>
+        <article class="work-tile" data-cat="cnpq">
+          <div class="tile-art"><i class="fas fa-diagram-project" aria-hidden="true"></i></div>
+          <div class="tile-info">
+            <p class="tile-tag"><span class="tile-num">06</span> CNPq · Python · C#</p>
+            <h3>Programa Antropofágico</h3>
+            <p>Participei da modelagem do programa, com software em Python e C#.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
+  <!-- 4. TRAJETÓRIA -->
   <section id="trajetoria">
     <div class="container">
-      <p class="section-title reveal">por onde passei</p>
-      <ol class="timeline">
+      <div class="sec-head reveal">
+        <p class="section-title">por onde passei</p>
+        <h2><span class="underline-draw">Trajetória</span></h2>
+      </div>
+      <ol class="timeline" id="timeline">
         <li class="tl-item reveal">
           <span class="tl-when">2026 → hoje</span>
           <h3><a href="https://www.instagram.com/grupo.mindhub/" target="_blank" rel="noopener" class="exp-link">Grupo MindHub <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
@@ -136,7 +201,6 @@
           <h3><a href="https://liscomp.github.io/" target="_blank" rel="noopener" class="exp-link">CNPq · Laboratório Móvel <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
           <p class="role">Bolsista, desenvolvimento de software</p>
           <p class="tl-desc">Software em Python e C# e participação na modelagem do programa Antropofágico.</p>
-          <p class="tl-award"><i class="fas fa-award" aria-hidden="true"></i> Reconhecimento pelo medidor de temperatura para ensaios CPT.</p>
         </li>
         <li class="tl-item reveal">
           <span class="tl-when">6 meses</span>
@@ -148,86 +212,47 @@
     </div>
   </section>
 
-  <section id="sobre">
-    <div class="container">
-      <p class="section-title reveal">quem é o eduardo</p>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p class="about-lead">Tenho 20 anos e vim da eletrotécnica pro código.</p>
-          <p>Fiz o técnico em Eletrotécnica no IFRJ e hoje estudo Ciência da Computação na UERJ. Por isso fico à vontade dos dois lados: no sistema web e no hardware, com Arduino e eletrônica.</p>
-          <p>Gosto de aprender na prática e de trabalhar em equipe. Sou comunicativo e falo inglês bem.</p>
-          <ul class="highlights">
-            <li><i class="fas fa-code" aria-hidden="true"></i> Programação e sistemas</li>
-            <li><i class="fas fa-bolt" aria-hidden="true"></i> Eletrônica e eletrotécnica</li>
-            <li><i class="fas fa-microchip" aria-hidden="true"></i> Hardware e Arduino</li>
-            <li><i class="fas fa-robot" aria-hidden="true"></i> Engenharia de prompt</li>
-            <li><i class="fas fa-users" aria-hidden="true"></i> Trabalho em equipe</li>
-            <li><i class="fas fa-language" aria-hidden="true"></i> Inglês: entendo e falo bem</li>
-          </ul>
-          <ul class="edu-list">
-            <li><span class="edu-date">2025 → 2029</span><div><strong>UERJ</strong> · Bacharelado em Ciência da Computação (previsão)</div></li>
-            <li><span class="edu-date">2021 → 2025</span><div><strong>IFRJ Paracambi</strong> · Técnico em Eletrotécnica</div></li>
-          </ul>
-        </div>
-        <figure class="about-img-wrap clip-reveal">
-          <img src="profile_2.jpeg" alt="Eduardo Luna ao ar livre, de óculos, com céu azul ao fundo" class="about-img" loading="lazy">
-        </figure>
-      </div>
-    </div>
-  </section>
-
+  <!-- 5. STACK: faixa que rola -->
   <section id="stack">
     <div class="container">
-      <p class="section-title reveal">com o que eu trabalho</p>
-      <div class="stack-grid reveal">
-        <div class="stack-group">
-          <h4>linguagens</h4>
-          <div class="tags-wrap"><span class="tag">Python</span><span class="tag">C#</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+      <div class="sec-head center reveal">
+        <p class="section-title">com o que eu trabalho</p>
+        <h2><span class="underline-draw">Stack</span></h2>
+      </div>
+    </div>
+    <div class="marquee">
+      <div class="marquee-row">
+        <div class="marquee-track">
+          <span class="tag">Python</span><span class="tag">C#</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Django</span><span class="tag">PostgreSQL</span><span class="tag">Git</span><span class="tag">GitHub</span>
         </div>
-        <div class="stack-group">
-          <h4>ferramentas</h4>
-          <div class="tags-wrap"><span class="tag">Django</span><span class="tag">PostgreSQL</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Google Cloud</span><span class="tag">Linux</span></div>
-        </div>
-        <div class="stack-group">
-          <h4>integrações</h4>
-          <div class="tags-wrap"><span class="tag">APIs REST</span><span class="tag">webhooks</span><span class="tag">WhatsApp API</span></div>
-        </div>
-        <div class="stack-group">
-          <h4>além do código</h4>
-          <div class="tags-wrap"><span class="tag">Eletrotécnica</span><span class="tag">Arduino</span><span class="tag">Inglês</span></div>
+      </div>
+      <div class="marquee-row reverse">
+        <div class="marquee-track">
+          <span class="tag">Google Cloud</span><span class="tag">Linux</span><span class="tag">APIs REST</span><span class="tag">webhooks</span><span class="tag">WhatsApp API</span><span class="tag">Eletrotécnica</span><span class="tag">Arduino</span><span class="tag">Inglês</span>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- 6. CONTATO -->
   <section id="contato">
     <div class="container">
-      <p class="section-title reveal">contato</p>
-      <div class="card contact-card reveal">
+      <div class="contact-card reveal">
+        <p class="section-title">contato</p>
         <h2 class="contact-head">Bora conversar?</h2>
         <p class="contact-sub">Tem uma vaga ou um projeto? O botão abre um e-mail pra mim. Se preferir, me liga.</p>
         <div class="contact-grid">
           <div class="contact-item">
             <i class="fas fa-envelope" aria-hidden="true"></i>
-            <div class="contact-text">
-              <small>e-mail</small>
-              <a href="mailto:eduardolunamail@gmail.com">eduardolunamail@gmail.com</a>
-            </div>
+            <div class="contact-text"><small>e-mail</small><a href="mailto:eduardolunamail@gmail.com">eduardolunamail@gmail.com</a></div>
           </div>
           <div class="contact-item">
             <i class="fas fa-phone" aria-hidden="true"></i>
-            <div class="contact-text">
-              <small>telefone</small>
-              <a href="tel:+5521972871582">(21) 97287-1582</a>
-            </div>
+            <div class="contact-text"><small>telefone</small><a href="tel:+5521972871582">(21) 97287-1582</a></div>
           </div>
         </div>
-        <div class="contact-actions">
-          <a href="mailto:eduardolunamail@gmail.com" class="btn primary">
-            <i class="fas fa-paper-plane" aria-hidden="true"></i> Falar comigo
-          </a>
-        </div>
-        <p class="hero-links contact-links">
+        <a href="mailto:eduardolunamail@gmail.com" class="btn primary"><i class="fas fa-paper-plane" aria-hidden="true"></i> Falar comigo</a>
+        <p class="contact-links">
           <a href="curriculo.pdf" download><i class="fas fa-download" aria-hidden="true"></i> currículo</a>
           <a href="https://linkedin.com/in/eduardo-oliveira-silva-luna" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> linkedin</a>
           <a href="https://github.com/Luna7888" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> github</a>

@@ -1,4 +1,6 @@
 // Tudo aqui é enfeite: sem JS a página aparece inteira e os links funcionam.
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 // === MENU DO CELULAR ===
 const navToggle = document.getElementById('navToggle');
@@ -13,65 +15,137 @@ function setNav(open) {
 navToggle.addEventListener('click', () => setNav(!navLinks.classList.contains('open')));
 navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setNav(false)));
 
-// === ENTRADA AO ROLAR (reveal, clip-path da foto e sublinhado) ===
-const targets = document.querySelectorAll('.reveal, .clip-reveal');
+// === ENTRADA AO ROLAR (reveal, fotos que abrem, sublinhados, números) ===
+const alvos = document.querySelectorAll('.reveal, .clip-reveal, .scan-reveal, .underline-draw');
 
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        observer.unobserve(entry.target); // roda 1x só
-      }
-    });
-  }, { threshold: 0.15 });
-  targets.forEach(el => observer.observe(el));
-} else {
-  targets.forEach(el => el.classList.add('active'));
+function contar(el) {
+  const fim = Number(el.dataset.count), suf = el.dataset.suffix || '';
+  if (calmo) { el.textContent = fim + suf; return; }
+  const t0 = performance.now(), dur = 1200;
+  (function passo(t) {
+    const p = Math.min(1, (t - t0) / dur);
+    el.textContent = Math.round(fim * (1 - Math.pow(1 - p, 3))) + suf;
+    if (p < 1) requestAnimationFrame(passo);
+  })(t0);
 }
 
-// === LIQUID CURSOR REVEAL: o mouse "lava" a foto e mostra a versão terminal por baixo ===
-const ring = document.getElementById('fotoLiquida');
-const alt = ring && ring.querySelector('.profile-alt');
-const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
-const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver((entradas) => {
+    entradas.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('active');
+      e.target.querySelectorAll('[data-count]').forEach(contar);
+      obs.unobserve(e.target);                // roda 1x só
+    });
+  }, { threshold: 0.15 });
+  alvos.forEach(el => obs.observe(el));
+} else {
+  alvos.forEach(el => el.classList.add('active'));
+}
 
-if (alt && temMouse && !calmo) {
-  const N = 10;                      // bolinhas do rastro (o "líquido")
-  const pts = Array.from({ length: N }, () => ({ x: 0, y: 0 }));
-  const alvo = { x: 0, y: 0 };
-  let raio = 0, ativo = false, rodando = false;
+// === CARGO SE DIGITANDO ===
+const typed = document.getElementById('typed');
 
-  function quadro() {
-    pts[0].x += (alvo.x - pts[0].x) * 0.35;
-    pts[0].y += (alvo.y - pts[0].y) * 0.35;
-    for (let i = 1; i < N; i++) {
-      pts[i].x += (pts[i - 1].x - pts[i].x) * 0.32;
-      pts[i].y += (pts[i - 1].y - pts[i].y) * 0.32;
+if (typed && !calmo) {
+  const frases = typed.dataset.frases.split('|');
+  let f = 0, i = frases[0].length, apagando = true;
+  setTimeout(function tick() {
+    const frase = frases[f];
+    if (apagando) {
+      i--;
+      typed.textContent = frase.slice(0, i);
+      if (i === 0) { apagando = false; f = (f + 1) % frases.length; }
+      setTimeout(tick, 35);
+    } else {
+      i++;
+      typed.textContent = frases[f].slice(0, i);
+      if (i === frases[f].length) { apagando = true; setTimeout(tick, 2200); }
+      else setTimeout(tick, 65);
     }
-    raio += ((ativo ? 80 : 0) - raio) * 0.12;
-    const m = pts.map((p, i) => {
-      const r = Math.max(0, raio * (1 - i * 0.075));
-      return `radial-gradient(circle at ${p.x}px ${p.y}px, #000 ${r * 0.6}px, transparent ${r}px)`;
-    }).join(',');
-    alt.style.webkitMaskImage = m;
-    alt.style.maskImage = m;
-    if (ativo || raio > 0.5) requestAnimationFrame(quadro);
-    else { rodando = false; alt.style.webkitMaskImage = alt.style.maskImage = ''; }
-  }
+  }, 2600);
+}
 
-  function mover(e) {
-    const b = alt.getBoundingClientRect();
-    alvo.x = e.clientX - b.left;
-    alvo.y = e.clientY - b.top;
-  }
+// === CARTÃO 3D: a foto do topo inclina seguindo o mouse e o brilho acompanha ===
+const card = document.getElementById('fotoCard');
 
-  ring.addEventListener('pointerenter', (e) => {
-    mover(e);
-    pts.forEach(p => { p.x = alvo.x; p.y = alvo.y; });
-    ativo = true;
-    if (!rodando) { rodando = true; requestAnimationFrame(quadro); }
+if (card && temMouse && !calmo) {
+  card.addEventListener('pointermove', (e) => {
+    const b = card.getBoundingClientRect();
+    const px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
+    card.style.setProperty('--ry', ((px - 0.5) * 14).toFixed(2) + 'deg');
+    card.style.setProperty('--rx', ((0.5 - py) * 14).toFixed(2) + 'deg');
+    card.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+    card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
   });
-  ring.addEventListener('pointermove', mover);
-  ring.addEventListener('pointerleave', () => { ativo = false; });
+  card.addEventListener('pointerleave', () => {
+    card.style.setProperty('--rx', '0deg');
+    card.style.setProperty('--ry', '0deg');
+  });
+}
+
+// === FILTRO DOS TRABALHOS ===
+const filtros = document.getElementById('filters');
+const tiles = document.querySelectorAll('.work-tile');
+
+if (filtros) {
+  filtros.hidden = false;
+  filtros.addEventListener('click', (e) => {
+    const b = e.target.closest('.filter');
+    if (!b) return;
+    filtros.querySelectorAll('.filter').forEach(x => {
+      const on = x === b;
+      x.classList.toggle('is-on', on);
+      x.setAttribute('aria-pressed', String(on));
+    });
+    const cat = b.dataset.filtro;
+    tiles.forEach(t => {
+      const mostra = cat === 'tudo' || t.dataset.cat === cat;
+      t.classList.toggle('is-out', !mostra);
+      t.classList.remove('is-in');
+      if (mostra && !calmo) { void t.offsetWidth; t.classList.add('is-in'); }
+    });
+  });
+}
+
+// === CARDS INCLINAM NO MOUSE (3D leve) ===
+if (temMouse && !calmo) {
+  tiles.forEach(t => {
+    t.addEventListener('pointermove', (e) => {
+      const b = t.getBoundingClientRect();
+      const px = (e.clientX - b.left) / b.width - 0.5;
+      const py = (e.clientY - b.top) / b.height - 0.5;
+      t.style.setProperty('--ry', (px * 8).toFixed(2) + 'deg');
+      t.style.setProperty('--rx', (-py * 8).toFixed(2) + 'deg');
+    });
+    t.addEventListener('pointerleave', () => { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
+  });
+}
+
+// === FAIXA DA STACK: duplica os itens pra rolar sem emenda ===
+if (!calmo) {
+  document.querySelectorAll('.marquee-track').forEach(tr => {
+    const originais = [...tr.children];
+    const copiar = () => originais.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); tr.appendChild(k); });
+    // repete até a metade da faixa cobrir a tela inteira, depois duplica tudo (a animação anda 50%)
+    let voltas = 1;
+    while (tr.scrollWidth < innerWidth + 200 && voltas < 8) { copiar(); voltas++; }
+    const metade = [...tr.children];
+    metade.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); tr.appendChild(k); });
+  });
+}
+
+// === LINHA DA TRAJETÓRIA se desenha conforme rola ===
+const tl = document.getElementById('timeline');
+
+if (tl && !calmo) {
+  tl.style.setProperty('--tl', 0);
+  let pedido = false;
+  const medir = () => {
+    pedido = false;
+    const b = tl.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.75 - b.top) / b.height));
+    tl.style.setProperty('--tl', p.toFixed(3));
+  };
+  addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(medir); } }, { passive: true });
+  medir();
 }
